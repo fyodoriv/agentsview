@@ -1,5 +1,5 @@
 ---
-last_edited: 2026-12-27
+last_edited: 2026-12-29
 ---
 
 # Session Format Source Inventory
@@ -1016,6 +1016,14 @@ fixtures retain this field; missing identities remain source-local.
   synthetic fixtures; no local rollout with either record was found. TraeX,
   Augure Code, and Open Interpreter share the parser. Data version 249
   reparses their sources in place (`TestTypedPrompt`, `TestQuotedShellMarkers`).
+
+- **Command exits (2026-12-29):** The reported Codex rollout format pairs
+  `event_msg` / `item_completed` with a `CommandExecution` item. Its `id`,
+  `command` array and numeric `exit_code` describe one command. A nested
+  command can fail while the enclosing `exec` script succeeds. Count each
+  nonzero exit once per ID. A matching direct call keeps its own output.
+  The synthetic rollouts in `data-version-corpus/codex/2026/12/28` cover
+  both cases. Data version 292 reparses affected Codex-format sessions.
 
 - **Completed patch events (checked 2026-12-13):** Codex records completed
   `FileChange` items with an ID, status, and a path-keyed change map; legacy
